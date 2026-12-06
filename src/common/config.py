@@ -27,6 +27,7 @@ OUTPUT_DIR_TEST.mkdir(parents=True, exist_ok=True)
 
 
 display = create_progress()
-display.console.print(f"[bold green]Books directory:[/]  {BOOKS_DIR_TEST.resolve()}")
-display.console.print(f"[bold green]Books directory:[/]  {OUTPUT_DIR_TEST.resolve()}")
-display.console.print(f"[bold green]Books directory:[/]  {BOOKS_DIR_TEST.exists()}")
+def test():
+    display.console.print(f"[bold green]Books directory:[/]  {BOOKS_DIR_TEST.resolve()}")
+    display.console.print(f"[bold green]Output directory:[/]  {OUTPUT_DIR_TEST.resolve()}")
+    display.console.print(f"[bold green]Books directory:[/]  {BOOKS_DIR_TEST.exists()}")
