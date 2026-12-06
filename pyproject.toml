@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuotools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tutor_app"
+version = "0.1.0"
+description = "AI Tutor RAG and Ingestion Pipeline"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
