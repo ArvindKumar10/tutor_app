@@ -1,5 +1,6 @@
 from src.common.display import create_progress
 from src.common.config import OUTPUT_DIR_TEST,OUTPUT_DIR
+# from src.parsing.parse_catalogue import build_parse_catalogue
 import json
 
 
@@ -53,5 +54,6 @@ def inspect_json():
 
 if __name__ =="__main__":
     inspect_json()
+    # build_parse_catalogue()
 
 
