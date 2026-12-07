@@ -1,7 +1,8 @@
 import argparse
 
 from src.pipelines.parse_pipeline import ParsePipeline
-from src.parsing.inspect_output  import inspect_json
+from src.inspect_.inspect_output  import inspect_json
+from src.pipelines.inspect_pipeline import *
 from src.pipelines.chunking_pipeline import chunk_pipeline
 # from src.pipeline import *
 
