@@ -43,6 +43,6 @@ def extract_table_captions(text: str) -> list[str]:
     """Extract table captions."""
     return [m.group(0).strip() for m in TABLE_CAPTION_PATTERN.finditer(text)]
 
-display = create_progress()
-display.console.print("[bold green]? Helper functions defined[/]")
+# display = create_progress()
+# display.console.print("[bold green]? Helper functions defined[/]")
 

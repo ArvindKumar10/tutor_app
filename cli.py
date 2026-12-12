@@ -1,6 +1,8 @@
 import argparse
 
 from src.pipelines.parse_pipeline import ParsePipeline
+from src.parsing.inspect_output  import inspect_json
+from src.pipelines.chunking_pipeline import chunk_pipeline
 # from src.pipeline import *
 
 def main():
@@ -10,7 +12,9 @@ def main():
     parser.add_argument(
         "command",
         choices=[
-            "parse"
+            "parse",
+            "inspect",
+            "chunk",
         ]
     )
 
@@ -18,6 +22,12 @@ def main():
 
     if args.command == "parse":
         ParsePipeline().run()
+    elif args.command == "inspect":
+        inspect_json()
+    elif args.command == "chunk":
+        chunk_pipeline()
+
+
 
 
 if __name__ == "__main__":
