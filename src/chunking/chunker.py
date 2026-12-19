@@ -13,14 +13,13 @@
 Fixed 512-token windows slice sentences mid-thought. Semantic chunking respects paragraph breaks so each chunk is a coherent unit ? better embeddings, better retrieval
 """
 
-import nltk
-nltk.download("punkt", quiet=True)
-nltk.download("punkt_tab", quiet=True)
+# import nltk
+# nltk.download("punkt")#, quiet=True)
+# nltk.download("punkt_tab")#, quiet=True)
 
-import json, re, hashlib, time
+# import json, re, hashlib, time
 from pathlib import Path
 from collections import defaultdict
-import nltk
 from nltk.tokenize import sent_tokenize
 from datasketch import MinHash, MinHashLSH
 
