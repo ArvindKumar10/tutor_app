@@ -6,7 +6,7 @@ from src.common.display import create_progress
 
 # Build a reusable Docling converter (created once, used for all PDFs)
 pipeline_options = PdfPipelineOptions()
-pipeline_options.do_ocr = False             # Set True only if PDFs are scanned images
+pipeline_options.do_ocr = False              # Set True only if PDFs are scanned images
 pipeline_options.do_table_structure = True  # Extract table content properly
 
 

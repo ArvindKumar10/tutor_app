@@ -24,6 +24,30 @@ def create_progress() -> Progress:
         console=console,
     )
 
+def create_progress_v1(
+    description_format: str = "[bold blue]{task.description}",
+    percentage_format: str = "[progress.percentage]{task.percentage:>3.0f}%",
+) -> Progress:
+    """Returns a standardized Rich Progress bar with customizable text columns."""
+    return Progress(
+        SpinnerColumn(),
+        TextColumn(description_format),
+        BarColumn(),
+        TextColumn(percentage_format),
+        TimeElapsedColumn(),
+        console=console,
+    )
+
+# remove the below comment once implemented
+# with create_progress(
+#     description_format="[progress.description]{task.description}",
+#     percentage_format=(
+#         "[progress.percentage]{task.percentage:>3.0f}% "
+#         " {task.completed}/{task.total} batches"
+#     ),
+# ) as progress:
+#     # Your code here
+
 def run_with_progress(
     items: Iterable[Path],
     process_fn: Callable[[Path], Any],

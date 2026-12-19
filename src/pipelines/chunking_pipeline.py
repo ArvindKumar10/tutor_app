@@ -4,14 +4,13 @@ from src.chunking.hashing import build_lsh, text_to_minhash
 from src.chunking.chunker import build_callout_chunk, build_chunks_from_section, build_table_chunk, split_into_sentences
 import json
 
-catalogue_path = OUTPUT_DIR_TEST / "parse_catalogue.json"
+catalogue_path = OUTPUT_DIR_TEST / "corpus_manifest.json"
 display = create_progress()
 
 def chunk_pipeline():
     
     with open(catalogue_path, encoding= "utf-8") as f:
         catalogue = json.load(f)
-
     display.console.print(f"[bold]Processing {len(catalogue)} PDFs...\n[/]")
 
     lsh = build_lsh()           # corpus-wide dedup index
@@ -21,7 +20,7 @@ def chunk_pipeline():
     total_duplicates   = 0
     total_tables       = 0
     total_callouts     = 0
-    all_chunks_path    = OUTPUT_DIR_TEST / "all_chunks.jsonl"
+    all_chunks_path    = CHUNK_DIR_TEST / "all_chunks.jsonl"
     all_chunks_file    = open(all_chunks_path, "w", encoding="utf-8")
 
     with display as progress:
@@ -33,14 +32,13 @@ def chunk_pipeline():
 
         with open(json_path, encoding="utf-8") as f:
             parsed = json.load(f)
-
+ 
         pdf_name = parsed["pdf_name"]
         topic    = parsed["topic"]
-        out_path = OUTPUT_DIR / (json_path.stem + ".jsonl")
+        out_path = CHUNK_DIR_TEST / (json_path.stem + ".jsonl")
         counter  = [0]  # mutable int passed by reference
 
         pdf_chunks = []
-
         # -- Text section chunks --
         for section in parsed.get("sections", []):
             for chunk in build_chunks_from_section(section, pdf_name, topic, counter):
@@ -101,3 +99,7 @@ def chunk_pipeline():
     display.console.print(f"  Callout chunks          : {total_callouts:,}")
     display.console.print(f"  Unique chunks (for embed): {total_chunks - total_duplicates:,}")
     display.console.print(f"  Combined file           : {all_chunks_path}")
+
+
+if __name__ == "__main__":
+    chunk_pipeline()
