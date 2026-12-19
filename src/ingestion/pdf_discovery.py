@@ -8,7 +8,7 @@ def discover_pdfs(root_path: Path):
     """discover files from a give folder"""
     pdf_records = []
     stopper = 0
-    # pdb.set_trace()
+   
     for pdf_path in sorted(root_path.rglob("*.pdf")):
         if ".ipynb_checkpoints" in pdf_path.parts:
             continue

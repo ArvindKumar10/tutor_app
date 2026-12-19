@@ -8,11 +8,10 @@ from src.ingestion.extractors import (
     extract_figure_captions,
     extract_table_captions,
 )
-
+import pdb
 class PDFPARSER:
 
     def __init__(self):
-        # self.docling = DoclingService()
         self.converter = DoclingService()
 
     # def parse(self, pdf_path, topic):
@@ -43,7 +42,7 @@ class PDFPARSER:
                 "raw_pages":   [],   # full text per page for chunking in Notebook 2
             }
 
-
+            # pdb.set_trace()
             # conv_result =  self.converter.convert(str(pdf_path))
             conv_result =  self.converter.parse_pdf(str(pdf_path))
             doc = conv_result.document
