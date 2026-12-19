@@ -1,4 +1,4 @@
-from src.common.config import BOOKS_DIR_TEST, OUTPUT_DIR_TEST, OUTPUT_DIR
+from src.common.config import BOOKS_DIR_TEST, OUTPUT_DIR_TEST, OUTPUT_DIR,CHUNK_DIR_TEST
 from src.common.display import create_progress
 from collections import Counter
 import statistics
@@ -9,7 +9,7 @@ display = create_progress()
 
 def inspect_chunks():
 
-    sample_jsonl = sorted(OUTPUT_DIR_TEST.glob("*.jsonl"))
+    sample_jsonl = sorted(CHUNK_DIR_TEST.glob("*.jsonl"))
     sample_jsonl = [f for f in sample_jsonl if f.name == "all_chunks.jsonl"]
 
     if sample_jsonl:
@@ -34,7 +34,7 @@ def inspect_chunks():
 
 def all_chunks_stats():
 
-    all_chunks_path = OUTPUT_DIR_TEST / "all_chunks.jsonl"
+    all_chunks_path = CHUNK_DIR_TEST / "all_chunks.jsonl"
     # print(all_chunks_path)
     sizes = []
     topics = []
